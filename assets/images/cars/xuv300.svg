@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" width="500" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="280" fill="url(#bg)"/>
+  <ellipse cx="250" cy="212" rx="175" ry="14" fill="#000000" opacity="0.18"/>
+  <path d="M85 190 L110 140 L175 110 L295 110 L355 142 L405 152 L415 190 Z" fill="url(#body)" stroke="#334155" stroke-width="2"/>
+  <path d="M180 120 L282 120 L328 148 L135 148 Z" fill="#0f172a" opacity="0.72"/>
+  <line x1="230" y1="120" x2="230" y2="148" stroke="#64748b" stroke-width="2"/>
+  <rect x="385" y="162" width="26" height="10" rx="4" fill="#fef08a"/>
+  <rect x="84" y="162" width="18" height="9" rx="3" fill="#ef4444"/>
+  <circle cx="152" cy="192" r="28" fill="#0f172a"/>
+  <circle cx="152" cy="192" r="15" fill="#cbd5e1"/>
+  <circle cx="152" cy="192" r="6" fill="#475569"/>
+  <circle cx="348" cy="192" r="28" fill="#0f172a"/>
+  <circle cx="348" cy="192" r="15" fill="#cbd5e1"/>
+  <circle cx="348" cy="192" r="6" fill="#475569"/>
+  <rect x="24" y="20" width="150" height="24" rx="12" fill="#ef4444" opacity="0.18"/>
+  <text x="36" y="36" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#2563eb" letter-spacing="0.8">Compact SUV</text>
+  <text x="24" y="254" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Mahindra XUV300</text>
+</svg>

@@ -1,0 +1,4 @@
+/vendor/
+/assets/uploads/
+.env
+*.log
