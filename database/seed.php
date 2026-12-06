@@ -63,7 +63,31 @@ foreach ($collections as $collection) {
 
 $seedMarker = $db->selectCollection('_setup')->findOne(['_id' => 'demo_seed_v1']);
 if (!$seedMarker) {
+    $adminPassword = getenv('DRIVEZY_ADMIN_PASSWORD') ?: '';
+    if (APP_ENV === 'production' && strlen($adminPassword) < 16) {
+        fwrite(STDERR, 'Set DRIVEZY_ADMIN_PASSWORD to a unique password of at least 16 characters before production seeding.' . PHP_EOL);
+        exit(1);
+    }
+
     $seedData = json_decode(file_get_contents(__DIR__ . '/demo_seed.json'), true, 512, JSON_THROW_ON_ERROR);
+    if (APP_ENV === 'production') {
+        foreach ($seedData['admins'] as &$admin) {
+            $admin['password_hash'] = password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT);
+            $admin['status'] = 'inactive';
+            if (($admin['username'] ?? '') === 'superadmin') {
+                $admin['password_hash'] = password_hash($adminPassword, PASSWORD_DEFAULT);
+                $admin['status'] = 'active';
+            }
+        }
+        unset($admin);
+
+        foreach ($seedData['users'] as &$user) {
+            $user['password_hash'] = password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT);
+            $user['status'] = 'inactive';
+        }
+        unset($user);
+    }
+
     $defaults = [
         'users' => ['status' => 'active', 'email_verified' => 0],
         'admins' => ['role' => 'manager', 'status' => 'active'],

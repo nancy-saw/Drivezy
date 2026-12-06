@@ -71,10 +71,12 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
       </form>
 
-      <div style="margin-top:20px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:0.82rem;color:#334155;">
-        <strong>Demo Customer:</strong> <code>aarav.sharma@example.com</code><br>
-        <strong>Password:</strong> <code>password</code>
-      </div>
+      <?php if (APP_ENV !== 'production'): ?>
+        <div style="margin-top:20px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:0.82rem;color:#334155;">
+          <strong>Demo Customer:</strong> <code>aarav.sharma@example.com</code><br>
+          <strong>Password:</strong> <code>password</code>
+        </div>
+      <?php endif; ?>
 
       <p style="text-align:center;margin:18px 0 0;font-size:0.9rem;color:var(--text-muted);">
         New to DRIVEZY? <a href="<?= e(url('auth/register.php')) ?>" style="color:var(--blue);font-weight:700;">Create an account</a>

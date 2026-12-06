@@ -20,6 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $docPath = null;
         if (!empty($_FILES['driving_licence_doc']['name'])) {
+            if (!LICENCE_UPLOADS_ENABLED) {
+                setFlash('error', 'Driving licence uploads are disabled on this public demo.');
+                redirect('customer/profile.php');
+            }
             $up = handleSecureUpload($_FILES['driving_licence_doc'], 'licences', ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
             if (!$up['success']) {
                 setFlash('error', $up['error']);
@@ -123,11 +127,15 @@ require_once __DIR__ . '/../includes/header.php';
           </div>
           <div class="form-group">
             <label>Upload Driving Licence (JPG, PNG, PDF · Max 3MB)</label>
+            <?php if (LICENCE_UPLOADS_ENABLED): ?>
             <input type="file" name="driving_licence_doc" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf">
+            <?php else: ?>
+            <p class="form-control" style="height:auto;">Licence document uploads are disabled on this public demo. Do not upload real documents.</p>
+            <?php endif; ?>
             <small style="color:var(--text-muted);">
               Verification Status: <span class="status-badge status-<?= e($profile['licence_verification_status'] ?? 'pending') ?>"><?= e($profile['licence_verification_status'] ?? 'pending') ?></span>
               <?php if (!empty($profile['driving_licence_doc_path'])): ?>
-                · <a href="<?= e(asset($profile['driving_licence_doc_path'])) ?>" target="_blank" style="color:var(--blue);font-weight:600;">View Uploaded File</a>
+              · <a href="<?= e(url('secure_licence.php?file=' . rawurlencode(basename($profile['driving_licence_doc_path'])))) ?>" style="color:var(--blue);font-weight:600;">Download Uploaded File</a>
               <?php endif; ?>
             </small>
           </div>

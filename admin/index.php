@@ -70,10 +70,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">Sign In to Admin Panel</button>
     </form>
 
-    <div style="margin-top:18px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:0.8rem;color:#334155;">
-      <strong>Demo Admin:</strong> <code>admin@drivezy.in</code> (or <code>superadmin</code>)<br>
-      <strong>Password:</strong> <code>password</code>
-    </div>
+    <?php if (APP_ENV !== 'production'): ?>
+      <div style="margin-top:18px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:0.8rem;color:#334155;">
+        <strong>Demo Admin:</strong> <code>admin@drivezy.in</code> (or <code>superadmin</code>)<br>
+        <strong>Password:</strong> <code>password</code>
+      </div>
+    <?php endif; ?>
     <p style="text-align:center;margin:14px 0 0;font-size:0.85rem;">
       <a href="<?= e(url('index.php')) ?>" style="color:var(--admin-primary);">&larr; Back to Customer Website</a>
     </p>

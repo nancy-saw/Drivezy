@@ -33,6 +33,8 @@ php -S localhost:8000
 - Admin: `admin@drivezy.in` (or `superadmin`) / `password`
 - Customer: `aarav.sharma@example.com` / `password`
 
+These credentials are for local development only. Production seeding disables the bundled customer accounts and requires a unique `DRIVEZY_ADMIN_PASSWORD`. See [deployment.md](deployment.md) for the Render and MongoDB Atlas public demo setup.
+
 ## Functional Testing Checklist
 1. Register a customer and sign in.
 2. Filter vehicles by collection, fuel, transmission, price, and availability.

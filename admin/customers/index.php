@@ -63,7 +63,7 @@ unset($customer);
       <strong>Address:</strong> <?= e(($viewCustomer['address'] ?? '-') . ', ' . ($viewCustomer['city'] ?? '') . ', ' . ($viewCustomer['state'] ?? '') . ' ' . ($viewCustomer['pin_code'] ?? '')) ?><br>
       <strong>Licence:</strong> <?= e($viewCustomer['driving_licence_number'] ?? 'Not provided') ?>
       <?php if (!empty($viewCustomer['driving_licence_doc_path'])): ?>
-        · <a href="<?= e(asset($viewCustomer['driving_licence_doc_path'])) ?>" target="_blank" style="color:var(--admin-primary);font-weight:600;">View Licence Document</a>
+        · <a href="<?= e(url('secure_licence.php?file=' . rawurlencode(basename($viewCustomer['driving_licence_doc_path'])))) ?>" style="color:var(--admin-primary);font-weight:600;">Download Licence Document</a>
       <?php endif; ?>
     </p>
     <div class="form-grid-2">

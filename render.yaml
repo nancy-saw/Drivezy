@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: drivezy-demo
+    runtime: docker
+    region: singapore
+    plan: free
+    branch: main
+    healthCheckPath: /
+    initialDeployHook: php database/seed.php
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DRIVEZY_DB_NAME
+        value: drivezy_demo
+      - key: DRIVEZY_ENABLE_LICENCE_UPLOADS
+        value: "false"
+      - key: DRIVEZY_MONGODB_URI
+        sync: false
+      - key: DRIVEZY_ADMIN_PASSWORD
+        sync: false

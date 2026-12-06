@@ -19,3 +19,5 @@ The local MongoDB URI defaults to `mongodb://127.0.0.1:27017` and the database t
 - Customer: `aarav.sharma@example.com` / `password`
 
 See [docs/setup_guide.md](docs/setup_guide.md), [docs/project_documentation.md](docs/project_documentation.md), and [docs/ER_diagram.md](docs/ER_diagram.md).
+
+These credentials are for local development only. Production seeding disables the bundled customer accounts and requires a unique `DRIVEZY_ADMIN_PASSWORD`. See [docs/deployment.md](docs/deployment.md) for the public demo deployment steps.

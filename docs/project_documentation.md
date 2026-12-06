@@ -25,5 +25,8 @@ The app intentionally does not use MongoDB multi-document transactions, because 
 ## 5. Setup and Demo Accounts
 See [setup_guide.md](setup_guide.md). In brief: run Apache, local MongoDB, install the PHP MongoDB extension and Composer dependencies, then run `php database/seed.php`.
 
+Local development credentials:
 - Admin: `admin@drivezy.in` / `password`
 - Customer: `aarav.sharma@example.com` / `password`
+
+These credentials must not be used in production. Production seeding deactivates bundled customer accounts and requires a unique `DRIVEZY_ADMIN_PASSWORD`; see [deployment.md](deployment.md).
